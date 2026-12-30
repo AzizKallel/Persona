@@ -277,6 +277,69 @@ html.vopen,html.vopen body{overflow:hidden}
 footer a.ig{display:inline-flex;align-items:center;gap:8px}
 @media (max-width:820px){.faq .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+
+/* Proof reels: one in the middle, the others behind it */
+.work .head{flex-direction:column;align-items:center;text-align:center;margin-bottom:clamp(28px,2.800vw,40px)}
+.work .head p{margin-inline:auto;max-width:none;text-wrap:balance}
+.deck{--w:clamp(220px,min(25vw,30vh),360px);position:relative;z-index:1}
+@supports (height:1svh){.deck{--w:clamp(220px,min(25vw,30svh),360px)}}
+.ds{position:relative;height:calc(var(--w)*16/9);perspective:1500px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.deck .card{position:absolute;top:0;left:50%;width:var(--w);margin:0 0 0 calc(var(--w)/-2);z-index:var(--z,0);opacity:0;visibility:hidden;cursor:pointer;
+transform:translateX(calc(var(--x,0)*var(--w) + var(--g,0px))) rotateY(var(--ry,0deg)) scale(var(--sc,.55));
+transition:transform .75s cubic-bezier(.2,.7,.2,1),opacity .5s,visibility 0s .5s}
+.deck .card.vis{opacity:1;visibility:visible;transition:transform .75s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.deck.drag .card{transition:opacity .5s}
+.deck .frame{border-radius:clamp(18px,1.800vw,26px);box-shadow:0 24px 60px rgba(40,30,10,.28)}
+.deck .on .frame{box-shadow:0 34px 90px rgba(40,30,10,.42)}
+.deck .po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.deck .vm{background:none}.deck .vm iframe{transition:opacity .3s .5s}
+.deck .frame::after{content:'';position:absolute;inset:0;background:#17120b;opacity:var(--o,0);transition:opacity .6s;pointer-events:none}
+.deck .p{left:50%;bottom:0;width:auto;height:48px;padding:0 22px;transform:translate(-50%,50%);display:flex;align-items:center;gap:11px;border-radius:99px;border-color:rgba(242,238,231,.3);background:#0a0908;font-size:15px;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,background .25s,color .25s}
+.deck .on .p{opacity:1;visibility:visible}
+@media (hover:hover){.deck .on:hover .p{background:var(--ivory);color:#000}}
+.deck .on .p:focus-visible{background:var(--ivory);color:#000}
+.deck.live .on .p{opacity:0;visibility:hidden}
+.tagp{display:inline-flex;align-items:center;gap:11px;margin-bottom:clamp(16px,1.800vw,24px);padding:10px 20px 10px 18px;border:1px solid rgba(0,0,0,.28);border-radius:99px;background:rgba(255,253,248,.45);font-size:14px;font-weight:500;line-height:1.2;letter-spacing:.14em;text-transform:uppercase}
+html[dir="rtl"] .tagp{letter-spacing:0}
+.ctl{position:absolute;left:50%;bottom:0;z-index:4;transform:translate(-50%,50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px;background:#0a0908;border:1px solid rgba(242,238,231,.3);opacity:0;visibility:hidden;transition:opacity .3s}
+.deck.live .on .ctl{opacity:1;visibility:visible}
+.ctl button,.fsb{display:flex;align-items:center;justify-content:center;gap:10px;height:44px;border:0;border-radius:99px;background:none;color:#f2eee7;font:inherit;font-size:15px;font-weight:500;line-height:1;cursor:pointer;-webkit-appearance:none;appearance:none}
+.ctl .hold{min-width:112px;padding:0 20px;background:rgba(242,238,231,.17)}.ctl .stop{width:46px;padding:0}
+.ctl .i2,.deck.held .ctl .i1{display:none}.deck.held .ctl .i2{display:inline-block}
+.fsb{position:absolute;top:12px;inset-inline-end:12px;z-index:4;width:44px;padding:0;background:rgba(10,9,8,.62);opacity:0;visibility:hidden;transition:opacity .3s,background .2s}
+.deck.live .on .fsb{opacity:1;visibility:visible}
+@media (hover:hover){.ctl .hold:hover{background:rgba(242,238,231,.3)}.ctl .stop:hover{background:rgba(242,238,231,.14)}.fsb:hover{background:#0a0908}}
+.deck .ctl button:focus-visible,.deck .fsb:focus-visible{outline:2px solid #f2eee7;outline-offset:-4px}
+.deck .vm.nat iframe{pointer-events:auto}
+.deck .frame:has(.nat)~.ctl{bottom:auto;top:12px;left:auto;inset-inline-start:12px;transform:none;padding:0}.deck .frame:has(.nat)~.ctl .hold{display:none}.deck .frame:has(.nat)~.ctl .stop{width:44px}
+/* the cover stays until the reel really moves */
+.deck .vm:not(.go):not(.nat) iframe{opacity:0}
+/* full screen */
+.deck.big{z-index:9600}.deck.big .ds{perspective:none}
+.deck .card.full{position:fixed;inset:0;z-index:50;width:100%!important;height:100%!important;margin:0;transform:none!important;transition:none;background:#000;display:grid;place-items:center;cursor:default}
+.deck .card.full .frame{width:min(100vw,calc(100vh*9/16));height:auto;border:0;border-radius:0;box-shadow:none}
+@supports (height:1dvh){.deck .card.full .frame{width:min(100vw,calc(100dvh*9/16))}}
+.deck .card.full .ctl{bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%)}
+.deck .card.full .fsb{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));inset-inline-end:16px}
+.deck .card.full figcaption{display:none}
+.deck .card.full .frame:has(.nat)~.ctl{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px));inset-inline-start:16px;transform:none}
+.fsb .mn,.full .fsb path{display:none}.full .fsb .mn{display:inline}
+.deck figcaption{position:absolute;top:calc(100% + 42px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(calc(100vw - 160px),400px);margin:0;align-items:center;text-align:center;opacity:0;transition:opacity .3s;cursor:default}
+.deck .on figcaption{opacity:1}
+.deck figcaption b{font-size:clamp(20px,1.700vw,24px);line-height:1.25}.deck figcaption span{font-size:15px;line-height:1.45}
+.db{display:grid;grid-template-columns:48px minmax(0,400px) 48px;justify-content:center;align-items:center;gap:16px;margin-top:38px;min-height:64px;padding:0 20px}
+.db .arr{position:relative;z-index:20}
+.dc{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px;font-size:14px;color:#5f594f;font-variant-numeric:tabular-nums}
+.dc i{position:relative;width:150px;height:1px;background:rgba(0,0,0,.22)}
+.dc i::after{content:'';position:absolute;inset:-.5px auto -.5px 0;inset-inline:0 auto;width:calc(var(--p,.1)*100%);background:#000;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.dl{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.deck:focus-visible{outline:none}.deck:focus-visible .on .frame{outline:2px solid #000;outline-offset:4px}
+@media (max-width:820px){
+.deck{--w:clamp(200px,min(62vw,34vh),380px)}
+@supports (height:1svh){.deck{--w:clamp(200px,min(62vw,36svh),380px)}}
+.ds{perspective:1000px}.db{grid-template-columns:48px minmax(0,1fr) 48px}
+}
+@media (prefers-reduced-motion:reduce){.ctl,.fsb,.deck .card,.deck .card.vis,.deck .frame::after,.dc i::after{transition:none}}
 </style>
 </head>
 <body>
@@ -303,17 +366,17 @@ footer a.ig{display:inline-flex;align-items:center;gap:8px}
       PERSONA
     </a>
     <div class="links">
+      <a href="#work" data-t="2">Work</a>
       <a href="#services" data-t="0">Services</a>
       <a href="#process" data-t="1">Process</a>
-      <a href="#work" data-t="2">Work</a>
       <div class="lang" role="group" data-aria="lang" aria-label="Language"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="fr" lang="fr">FR</button><button type="button" data-l="ar" lang="ar">عربي</button></div>
       <a class="btn" href="https://cal.com/personagency" target="_blank" rel="noopener" data-t="3">Book now</a>
       <button class="menu" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav" data-aria="menu" aria-label="Menu"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M3 7h14"/><path class="b" d="M3 13h14"/></svg></button>
     </div>
     <div class="mnav" id="mnav" hidden>
+      <a href="#work" data-t="2">Work</a>
       <a href="#services" data-t="0">Services</a>
       <a href="#process" data-t="1">Process</a>
-      <a href="#work" data-t="2">Work</a>
       <a href="https://cal.com/personagency" target="_blank" rel="noopener" data-t="3">Book now</a>
     </div>
   </nav>
@@ -348,6 +411,27 @@ footer a.ig{display:inline-flex;align-items:center;gap:8px}
   </div></div>
 </section>
 
+<section class='work sheet' id='work'>
+  <div class='fl' aria-hidden='true'><i style='--x:42%;--y:3%;--w:clamp(80px,9vw,140px);--r:-6deg'></i><i style='--x:60%;--y:12%;--w:clamp(60px,6.5vw,100px);--r:7deg'></i><i style='--x:27%;--y:80%;--w:clamp(70px,8vw,120px);--r:-4deg'></i><svg viewBox='0 0 372 458'><path d='M0 0H235C318 2 372 50 370 112C368 180 300 224 190 226C130 228 100 260 90 300C75 350 50 420 0 458C50 420 77 360 77 290V226H130C230 222 307 190 307 110C307 50 270 12 212 10H0Z'/></svg></div>
+  <div class='head'><div><span class='tagp'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="75">Selected work</span></span><h2 data-t="41">Proof, in motion.</h2><p data-t="42">Reels we made for founders, experts and brands. Tap one to hear it.</p></div></div>
+  <div class='deck' role='region' tabindex='0' data-aria='reels' aria-label='Reels'>
+    <div class='ds'>
+      <figure class='card'><div class='frame'><img class='po' src='images/reel-1248117080.jpg' alt='' draggable='false' loading='lazy'><div class='vm' data-vimeo='1248117080' data-h='5feac0979f'></div><button class='fsb' type='button' data-aria='full' aria-label='Full screen'><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M12 3h5v5M17 3l-5.500 5.500M8 17H3v-5M3 17l5.500-5.500"/><path class="mn" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M17 8.500h-5.500V3M11.500 8.500L17 3M3 11.500h5.500V17M8.500 11.500L3 17"/></svg></button></div><button class='p' type='button' data-aria='play' data-name='Bechir Bellila' aria-label='Play with sound – Bechir Bellila'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="72">Play with sound</span></button><div class='ctl'><button class='hold' type='button'><svg class='i1' viewBox='0 0 12 14' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M1 0h3.200v14H1zM7.800 0H11v14H7.800z'/></svg><svg class='i2' viewBox='0 0 10 12' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M0 0l10 6-10 6z'/></svg><span class='i1' data-t="73">Pause</span><span class='i2' data-t="74">Play</span></button><button class='stop' type='button' data-aria='close' aria-label='Close'><svg viewBox='0 0 14 14' width='14' height='14' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' d='M2 2l10 10M12 2L2 12'/></svg></button></div><figcaption><b>Bechir Bellila</b><span data-t="71">Founder</span></figcaption></figure>
+      <figure class='card'><div class='frame'><img class='po' src='images/reel-1237418237.jpg' alt='' draggable='false' loading='lazy'><div class='vm' data-vimeo='1237418237'></div><button class='fsb' type='button' data-aria='full' aria-label='Full screen'><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M12 3h5v5M17 3l-5.500 5.500M8 17H3v-5M3 17l5.500-5.500"/><path class="mn" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M17 8.500h-5.500V3M11.500 8.500L17 3M3 11.500h5.500V17M8.500 11.500L3 17"/></svg></button></div><button class='p' type='button' data-aria='play' data-name='Sarah Lamine' aria-label='Play with sound – Sarah Lamine'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="72">Play with sound</span></button><div class='ctl'><button class='hold' type='button'><svg class='i1' viewBox='0 0 12 14' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M1 0h3.200v14H1zM7.800 0H11v14H7.800z'/></svg><svg class='i2' viewBox='0 0 10 12' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M0 0l10 6-10 6z'/></svg><span class='i1' data-t="73">Pause</span><span class='i2' data-t="74">Play</span></button><button class='stop' type='button' data-aria='close' aria-label='Close'><svg viewBox='0 0 14 14' width='14' height='14' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' d='M2 2l10 10M12 2L2 12'/></svg></button></div><figcaption><b>Sarah Lamine</b><span data-t="8">Founder</span></figcaption></figure>
+      <figure class='card'><div class='frame'><img class='po' src='images/reel-1237423051.jpg' alt='' draggable='false' loading='lazy'><div class='vm' data-vimeo='1237423051'></div><button class='fsb' type='button' data-aria='full' aria-label='Full screen'><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M12 3h5v5M17 3l-5.500 5.500M8 17H3v-5M3 17l5.500-5.500"/><path class="mn" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M17 8.500h-5.500V3M11.500 8.500L17 3M3 11.500h5.500V17M8.500 11.500L3 17"/></svg></button></div><button class='p' type='button' data-aria='play' data-name='Dr Fabrice Bianchi' aria-label='Play with sound – Dr Fabrice Bianchi'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="72">Play with sound</span></button><div class='ctl'><button class='hold' type='button'><svg class='i1' viewBox='0 0 12 14' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M1 0h3.200v14H1zM7.800 0H11v14H7.800z'/></svg><svg class='i2' viewBox='0 0 10 12' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M0 0l10 6-10 6z'/></svg><span class='i1' data-t="73">Pause</span><span class='i2' data-t="74">Play</span></button><button class='stop' type='button' data-aria='close' aria-label='Close'><svg viewBox='0 0 14 14' width='14' height='14' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' d='M2 2l10 10M12 2L2 12'/></svg></button></div><figcaption><b>Dr Fabrice Bianchi</b><span data-t="11">Orthodontist</span></figcaption></figure>
+      <figure class='card'><div class='frame'><img class='po' src='images/reel-1237420886.jpg' alt='' draggable='false' loading='lazy'><div class='vm' data-vimeo='1237420886'></div><button class='fsb' type='button' data-aria='full' aria-label='Full screen'><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M12 3h5v5M17 3l-5.500 5.500M8 17H3v-5M3 17l5.500-5.500"/><path class="mn" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M17 8.500h-5.500V3M11.500 8.500L17 3M3 11.500h5.500V17M8.500 11.500L3 17"/></svg></button></div><button class='p' type='button' data-aria='play' data-name='MakeWear' aria-label='Play with sound – MakeWear'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="72">Play with sound</span></button><div class='ctl'><button class='hold' type='button'><svg class='i1' viewBox='0 0 12 14' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M1 0h3.200v14H1zM7.800 0H11v14H7.800z'/></svg><svg class='i2' viewBox='0 0 10 12' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M0 0l10 6-10 6z'/></svg><span class='i1' data-t="73">Pause</span><span class='i2' data-t="74">Play</span></button><button class='stop' type='button' data-aria='close' aria-label='Close'><svg viewBox='0 0 14 14' width='14' height='14' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' d='M2 2l10 10M12 2L2 12'/></svg></button></div><figcaption><b>MakeWear</b><span data-t="12">Clothing Manufacturer</span></figcaption></figure>
+      <figure class='card'><div class='frame'><img class='po' src='images/reel-1258735860.jpg' alt='' draggable='false' loading='lazy'><div class='vm' data-vimeo='1258735860'></div><button class='fsb' type='button' data-aria='full' aria-label='Full screen'><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M12 3h5v5M17 3l-5.500 5.500M8 17H3v-5M3 17l5.500-5.500"/><path class="mn" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M17 8.500h-5.500V3M11.500 8.500L17 3M3 11.500h5.500V17M8.500 11.500L3 17"/></svg></button></div><button class='p' type='button' data-aria='play' data-name='Convergen' aria-label='Play with sound – Convergen'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="72">Play with sound</span></button><div class='ctl'><button class='hold' type='button'><svg class='i1' viewBox='0 0 12 14' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M1 0h3.200v14H1zM7.800 0H11v14H7.800z'/></svg><svg class='i2' viewBox='0 0 10 12' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M0 0l10 6-10 6z'/></svg><span class='i1' data-t="73">Pause</span><span class='i2' data-t="74">Play</span></button><button class='stop' type='button' data-aria='close' aria-label='Close'><svg viewBox='0 0 14 14' width='14' height='14' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' d='M2 2l10 10M12 2L2 12'/></svg></button></div><figcaption><b>Convergen</b><span data-t="70">Agency</span></figcaption></figure>
+      <figure class='card'><div class='frame'><img class='po' src='images/reel-1237423678.jpg' alt='' draggable='false' loading='lazy'><div class='vm' data-vimeo='1237423678'></div><button class='fsb' type='button' data-aria='full' aria-label='Full screen'><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M12 3h5v5M17 3l-5.500 5.500M8 17H3v-5M3 17l5.500-5.500"/><path class="mn" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M17 8.500h-5.500V3M11.500 8.500L17 3M3 11.500h5.500V17M8.500 11.500L3 17"/></svg></button></div><button class='p' type='button' data-aria='play' data-name='Algorithmics' aria-label='Play with sound – Algorithmics'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="72">Play with sound</span></button><div class='ctl'><button class='hold' type='button'><svg class='i1' viewBox='0 0 12 14' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M1 0h3.200v14H1zM7.800 0H11v14H7.800z'/></svg><svg class='i2' viewBox='0 0 10 12' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M0 0l10 6-10 6z'/></svg><span class='i1' data-t="73">Pause</span><span class='i2' data-t="74">Play</span></button><button class='stop' type='button' data-aria='close' aria-label='Close'><svg viewBox='0 0 14 14' width='14' height='14' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' d='M2 2l10 10M12 2L2 12'/></svg></button></div><figcaption><b>Algorithmics</b><span data-t="13">International school of programming</span></figcaption></figure>
+      <figure class='card'><div class='frame'><img class='po' src='images/reel-1258742202.jpg' alt='' draggable='false' loading='lazy'><div class='vm' data-vimeo='1258742202'></div><button class='fsb' type='button' data-aria='full' aria-label='Full screen'><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M12 3h5v5M17 3l-5.500 5.500M8 17H3v-5M3 17l5.500-5.500"/><path class="mn" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M17 8.500h-5.500V3M11.500 8.500L17 3M3 11.500h5.500V17M8.500 11.500L3 17"/></svg></button></div><button class='p' type='button' data-aria='play' data-name='Malek Ben Achour' aria-label='Play with sound – Malek Ben Achour'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="72">Play with sound</span></button><div class='ctl'><button class='hold' type='button'><svg class='i1' viewBox='0 0 12 14' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M1 0h3.200v14H1zM7.800 0H11v14H7.800z'/></svg><svg class='i2' viewBox='0 0 10 12' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M0 0l10 6-10 6z'/></svg><span class='i1' data-t="73">Pause</span><span class='i2' data-t="74">Play</span></button><button class='stop' type='button' data-aria='close' aria-label='Close'><svg viewBox='0 0 14 14' width='14' height='14' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' d='M2 2l10 10M12 2L2 12'/></svg></button></div><figcaption><b>Malek Ben Achour</b><span data-t="10">Brand Owner</span></figcaption></figure>
+      <figure class='card'><div class='frame'><img class='po' src='images/reel-1237419733.jpg' alt='' draggable='false' loading='lazy'><div class='vm' data-vimeo='1237419733'></div><button class='fsb' type='button' data-aria='full' aria-label='Full screen'><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M12 3h5v5M17 3l-5.500 5.500M8 17H3v-5M3 17l5.500-5.500"/><path class="mn" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M17 8.500h-5.500V3M11.500 8.500L17 3M3 11.500h5.500V17M8.500 11.500L3 17"/></svg></button></div><button class='p' type='button' data-aria='play' data-name='Sarah Lamine' aria-label='Play with sound – Sarah Lamine'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="72">Play with sound</span></button><div class='ctl'><button class='hold' type='button'><svg class='i1' viewBox='0 0 12 14' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M1 0h3.200v14H1zM7.800 0H11v14H7.800z'/></svg><svg class='i2' viewBox='0 0 10 12' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M0 0l10 6-10 6z'/></svg><span class='i1' data-t="73">Pause</span><span class='i2' data-t="74">Play</span></button><button class='stop' type='button' data-aria='close' aria-label='Close'><svg viewBox='0 0 14 14' width='14' height='14' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' d='M2 2l10 10M12 2L2 12'/></svg></button></div><figcaption><b>Sarah Lamine</b><span data-t="8">Founder</span></figcaption></figure>
+      <figure class='card'><div class='frame'><img class='po' src='images/reel-1237422590.jpg' alt='' draggable='false' loading='lazy'><div class='vm' data-vimeo='1237422590'></div><button class='fsb' type='button' data-aria='full' aria-label='Full screen'><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M12 3h5v5M17 3l-5.500 5.500M8 17H3v-5M3 17l5.500-5.500"/><path class="mn" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M17 8.500h-5.500V3M11.500 8.500L17 3M3 11.500h5.500V17M8.500 11.500L3 17"/></svg></button></div><button class='p' type='button' data-aria='play' data-name='MakeWear' aria-label='Play with sound – MakeWear'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="72">Play with sound</span></button><div class='ctl'><button class='hold' type='button'><svg class='i1' viewBox='0 0 12 14' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M1 0h3.200v14H1zM7.800 0H11v14H7.800z'/></svg><svg class='i2' viewBox='0 0 10 12' width='12' height='14' aria-hidden='true'><path fill='currentColor' d='M0 0l10 6-10 6z'/></svg><span class='i1' data-t="73">Pause</span><span class='i2' data-t="74">Play</span></button><button class='stop' type='button' data-aria='close' aria-label='Close'><svg viewBox='0 0 14 14' width='14' height='14' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' d='M2 2l10 10M12 2L2 12'/></svg></button></div><figcaption><b>MakeWear</b><span data-t="12">Clothing Manufacturer</span></figcaption></figure>
+    </div>
+    <div class='db'><button class='arr' type='button' data-d='-1' data-aria='prev' aria-label='Previous reels'>&larr;</button><span></span><button class='arr' type='button' data-d='1' data-aria='next' aria-label='Next reels'>&rarr;</button></div>
+    <div class='dc' aria-hidden='true'><span>1</span><i></i><span>9</span></div>
+    <p class='dl' aria-live='polite'></p>
+  </div>
+</section>
+
 <section class='paper sheet' id='services'>
   <div class='intro'><h2 data-t="14">One person at the centre of everything we make.</h2></div>
   <ul class='list'>
@@ -374,20 +458,6 @@ footer a.ig{display:inline-flex;align-items:center;gap:8px}
       <li><span class='n'></span><h3 data-t="37">Shape</h3><p data-t="38">A clear position, a visual language and a content system built around you.</p></li>
       <li><span class='n'></span><h3 data-t="39">Publish</h3><p data-t="40">We produce and release every month, then refine from what your audience does.</p></li>
     </ol>
-  </div>
-</section>
-
-<section class='work sheet' id='work'>
-  <div class='fl' aria-hidden='true'><i style='--x:42%;--y:3%;--w:clamp(80px,9vw,140px);--r:-6deg'></i><i style='--x:60%;--y:12%;--w:clamp(60px,6.5vw,100px);--r:7deg'></i><i style='--x:27%;--y:80%;--w:clamp(70px,8vw,120px);--r:-4deg'></i><svg viewBox='0 0 372 458'><path d='M0 0H235C318 2 372 50 370 112C368 180 300 224 190 226C130 228 100 260 90 300C75 350 50 420 0 458C50 420 77 360 77 290V226H130C230 222 307 190 307 110C307 50 270 12 212 10H0Z'/></svg></div>
-  <div class='head'><div><h2 data-t="41">Proof, in motion.</h2><p data-t="42">Selected reels from the people and brands we’ve worked with.</p></div><div class='arrows'><button class='arr' data-d='-1' data-aria='prev' aria-label='Previous reels'>&larr;</button><button class='arr' data-d='1' data-aria='next' aria-label='Next reels'>&rarr;</button></div></div>
-  <div class='slider' role='region' tabindex='0' data-aria='reels' aria-label='Reels'>
-    <figure class='card'><div class='frame'><div class='vm' data-vimeo='1248117080' data-h='5feac0979f'></div><button class='p' type='button' data-aria='play' data-name='Bechir Bellila' aria-label='Play with sound – Bechir Bellila'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg></button></div><figcaption><b>Bechir Bellila</b><span data-t="8">Founder</span></figcaption></figure>
-    <figure class='card'><div class='frame'><div class='vm' data-vimeo='1237418237'></div><button class='p' type='button' data-aria='play' data-name='Sarah Lamine' aria-label='Play with sound – Sarah Lamine'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg></button></div><figcaption><b>Sarah Lamine</b><span data-t="8">Founder</span></figcaption></figure>
-    <figure class='card'><div class='frame'><div class='vm' data-vimeo='1237423051'></div><button class='p' type='button' data-aria='play' data-name='Dr Fabrice Bianchi' aria-label='Play with sound – Dr Fabrice Bianchi'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg></button></div><figcaption><b>Dr Fabrice Bianchi</b><span data-t="11">Orthodontist</span></figcaption></figure>
-    <figure class='card'><div class='frame'><div class='vm' data-vimeo='1237420886'></div><button class='p' type='button' data-aria='play' data-name='MakeWear' aria-label='Play with sound – MakeWear'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg></button></div><figcaption><b>MakeWear</b><span data-t="12">Clothing Manufacturer</span></figcaption></figure>
-    <figure class='card'><div class='frame'><div class='vm' data-vimeo='1237423678'></div><button class='p' type='button' data-aria='play' data-name='Algorithmics' aria-label='Play with sound – Algorithmics'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg></button></div><figcaption><b>Algorithmics</b><span data-t="13">International school of programming</span></figcaption></figure>
-    <figure class='card'><div class='frame'><div class='vm' data-vimeo='1237419733'></div><button class='p' type='button' data-aria='play' data-name='Sarah Lamine' aria-label='Play with sound – Sarah Lamine'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg></button></div><figcaption><b>Sarah Lamine</b><span data-t="8">Founder</span></figcaption></figure>
-    <figure class='card'><div class='frame'><div class='vm' data-vimeo='1237422590'></div><button class='p' type='button' data-aria='play' data-name='MakeWear' aria-label='Play with sound – MakeWear'><svg viewBox="0 0 10 12" width="11" height="13" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg></button></div><figcaption><b>MakeWear</b><span data-t="12">Clothing Manufacturer</span></figcaption></figure>
   </div>
 </section>
 
@@ -527,15 +597,14 @@ footer a.ig{display:inline-flex;align-items:center;gap:8px}
   }
   var vms=document.querySelectorAll('.vm');
   /* every reel (hero + "Proof, in motion") is loaded up-front, behind the preloader; the observer only plays/pauses */
-  vms.forEach(function(v){if(!v.closest('.slider'))queue(v)});   /* hero reels now; Proof reels load as they near the screen */
+  vms.forEach(function(v){if(!v.closest('.deck'))queue(v)});   /* hero reels now; Proof reels load as they near the screen */
   if('IntersectionObserver' in window){
     var vio=new IntersectionObserver(function(es){es.forEach(function(e){
       var el=e.target;el._v=e.isIntersecting;
-      if(e.isIntersecting&&!el.firstChild&&!el._t&&el.closest('.slider'))queue(el);
       if(el.firstChild)vmCmd(el,e.isIntersecting?'play':'pause');
     })},{rootMargin:'200px 0px'});
-    vms.forEach(function(v){vio.observe(v)});
-  }else{vms.forEach(function(v){if(v.closest('.slider'))queue(v)})}
+    vms.forEach(function(v){if(!v.closest('.deck'))vio.observe(v)});
+  }
   window.__vpState=function(){return vpaused};
   window.__vp=function(){vpaused=!vpaused;vms.forEach(function(el){if(el.firstChild)vmCmd(el,vpaused?'pause':(el._v?'play':'pause'))})};
   /* preloader: leave once the hero videos have loaded (min 1.5s so the logo plays, max 9s so nobody waits) */
@@ -565,8 +634,107 @@ footer a.ig{display:inline-flex;align-items:center;gap:8px}
     })},{threshold:.25});
     vids.forEach(function(v){io.observe(v)});
   }
-  var s=document.querySelector('.slider');
-  document.querySelectorAll('.arr').forEach(function(b){b.addEventListener('click',function(){s.scrollBy({left:b.getAttribute('data-d')*(document.documentElement.dir==='rtl'?-1:1)*s.clientWidth*.7,behavior:reduce?'auto':'smooth'})})});
+  /* Proof reels */
+  var deck=document.querySelector('.deck');
+  if(deck){
+    var ds=deck.querySelector('.ds'),cs=[].slice.call(ds.children),n=cs.length,cur=0,near=false,num=deck.querySelector('.dc span'),line=deck.querySelector('.dc i'),live=deck.querySelector('.dl');
+    var dir=function(){return document.documentElement.dir==='rtl'?-1:1};
+    var off=function(i){var d=((i-cur)%n+n)%n;return d>n/2?d-n:d};
+    var X=[0,.84,1.5,1.9],S=[1,.82,.66,.55],R=[0,13,18,20],O=[0,.42,.66,.8];
+    var live1=false,held=false,sure=false,fb=0;                 /* live1: a reel is playing with sound */
+    var vmAt=function(i){return cs[(i%n+n)%n].querySelector('.vm')};
+    var say=function(v,m,x){var f=v.firstChild;if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify(x===undefined?{method:m}:{method:m,value:x}),'https://player.vimeo.com')};
+    var ui=function(){deck.classList.toggle('live',live1);deck.classList.toggle('held',live1&&held)};
+    var play=function(){
+      var ord=[0,1,-1];
+      cs.forEach(function(c,i){var d=Math.abs(off(i)),v=c.querySelector('.vm');v._v=near&&d<2&&!(live1&&d)});
+      ord.forEach(function(k){var v=vmAt(cur+k);if(near&&!v.firstChild)queue(v)});
+      cs.forEach(function(c,i){var v=c.querySelector('.vm');if(v.firstChild&&!(live1&&!off(i)))vmCmd(v,v._v?'play':'pause')});
+    };
+    var begin=function(){
+      var v=vmAt(cur);v._want=0;sure=false;
+      say(v,'setQuality','720p');say(v,'setLoop',false);say(v,'setCurrentTime',0);say(v,'setMuted',false);say(v,'setVolume',1);say(v,'play');
+      v._pz=0;setTimeout(function(){if(!live1||v!==vmAt(cur)||held)return;if(v._pz&&!sure)native();else say(v,'getMuted')},1200);
+      clearTimeout(fb);fb=setTimeout(function(){if(live1&&!sure&&!held)native()},8000);
+    };
+    /* the browser refused sound from our own buttons: use Vimeo's player, in the same place */
+    var native=function(){
+      var v=vmAt(cur),id=v.getAttribute('data-vimeo'),h=v.getAttribute('data-h'),f=document.createElement('iframe');
+      v.innerHTML='';v._rd=0;v._nat=1;v.classList.remove('go');v.classList.add('nat');f.className='on';f.title=cs[cur].querySelector('b').textContent;
+      f.setAttribute('allow','autoplay; fullscreen; picture-in-picture');f.setAttribute('allowfullscreen','');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      f.src='https://player.vimeo.com/video/'+id+'?'+(h?'h='+h+'&':'')+'autoplay=1&playsinline=1&title=0&byline=0&portrait=0&badge=0';v.appendChild(f);
+    };
+    var start=function(){
+      if(live1)return;live1=true;held=false;ui();play();
+      var v=vmAt(cur);if(v._rd)begin();else{v._want=1;queue(v);clearTimeout(fb);fb=setTimeout(function(){if(live1&&v._want){v._want=0;native()}},9000)}
+      if(document.activeElement===cs[cur].querySelector('.p'))cs[cur].querySelector('.hold').focus({preventScroll:true});
+    };
+    var stop=function(){
+      if(!live1)return;var c=cs[cur],v=vmAt(cur),foc=c.contains(document.activeElement);
+      live1=false;held=false;clearTimeout(fb);v._want=0;unfull();
+      if(v._nat){v.innerHTML='';v._nat=0;v.classList.remove('nat')}else{say(v,'setMuted',true);say(v,'setVolume',0);say(v,'setLoop',true)}
+      ui();play();if(foc)c.querySelector('.p').focus({preventScroll:true});
+    };
+    var hold=function(){var v=vmAt(cur);if(v._nat)return;held=!held;say(v,held?'pause':'play');ui()};
+    addEventListener('message',function(e){
+      if(e.origin!=='https://player.vimeo.com')return;
+      var c=cs.filter(function(c){var f=c.querySelector('.vm').firstChild;return f&&f.contentWindow===e.source})[0];if(!c)return;
+      var v=c.querySelector('.vm'),m;try{m=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}
+      if(v._nat)return;
+      if(m.event==='playProgress'||m.event==='timeupdate')v.classList.add('go');
+      if(m.event==='ready'){v._rd=1;['play','pause','finish','playProgress'].forEach(function(k){say(v,'addEventListener',k)});if(v._want&&live1)begin();return}
+      if(!live1||v!==vmAt(cur))return;
+      if(m.method==='getMuted'&&m.value===false)v._loud=1;
+      if(m.method==='getMuted'&&m.value===true)native();
+      if((m.event==='playProgress'||m.event==='timeupdate')&&v._loud&&m.data&&m.data.seconds>.3)sure=true;
+      if(!sure&&(m.event==='pause'||m.event==='play'))v._pz=m.event==='pause';
+      if(m.event==='finish'||m.event==='ended')return stop();
+      if(sure&&(m.event==='pause'||m.event==='play')){held=m.event==='pause';ui()}
+    });
+    /* full screen: the browser's own where it exists, otherwise the reel fills the page (iPhone) */
+    var isFull=function(){return cs[cur].classList.contains('full')};
+    var setFull=function(c,y,page){c.classList.toggle('full',y);deck.classList.toggle('big',y&&page);de.classList.toggle('vopen',y&&page)};
+    var fsEl=function(){return document.fullscreenElement||document.webkitFullscreenElement};
+    var unfull=function(){var c=cs[cur];if(!c.classList.contains('full'))return;if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);setFull(c,false,true)};
+    var full=function(){
+      var c=cs[cur],r=c.requestFullscreen||c.webkitRequestFullscreen;if(isFull())return unfull();say(vmAt(cur),'setQuality','1080p');
+      if(!r||!(document.fullscreenEnabled||document.webkitFullscreenEnabled))return setFull(c,true,true);
+      var page=function(){if(live1&&c===cs[cur]&&!fsEl())setFull(c,true,true)},w=setTimeout(page,500),p=r.call(c);
+      if(p&&p.then)p.then(function(){clearTimeout(w)},function(){clearTimeout(w);page()});
+    };
+    ['fullscreenchange','webkitfullscreenchange'].forEach(function(k){document.addEventListener(k,function(){var el=fsEl();cs.forEach(function(c){if(c===el)setFull(c,true,false);else if(c.classList.contains('full'))setFull(c,false,true)})})});
+    var draw=function(){
+      cs.forEach(function(c,i){
+        var d=off(i),a=Math.min(3,Math.abs(d)),g=(d<0?-1:1)*dir();
+        c.style.setProperty('--x',X[a]*g);c.style.setProperty('--ry',(-R[a]*g)+'deg');c.style.setProperty('--sc',S[a]);c.style.setProperty('--o',O[a]);c.style.setProperty('--z',10-a);
+        c.classList.toggle('vis',a<3);c.classList.toggle('on',!a);
+        if(a)c.setAttribute('aria-hidden','true');else c.removeAttribute('aria-hidden');
+      });
+      num.textContent=cur+1;line.style.setProperty('--p',(cur+1)/n);
+    };
+    var go=function(i){stop();cur=(i%n+n)%n;draw();play();live.textContent=cs[cur].querySelector('b').textContent};
+    draw();
+    deck.querySelectorAll('.arr').forEach(function(b){b.addEventListener('click',function(){go(cur+ +b.getAttribute('data-d'))})});
+    deck.addEventListener('keydown',function(e){if(e.key==='Escape'&&live1){if(isFull())unfull();else stop();return}if(isFull())return;var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();go(cur+k*dir())}});
+    var de=document.documentElement,x0=null,dx=0,swiped=false;
+    ds.addEventListener('pointerdown',function(e){if(e.button||isFull()||e.target.closest('.ctl,.fsb'))return;x0=e.clientX;dx=0;swiped=false});
+    addEventListener('pointermove',function(e){if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>8){swiped=true;deck.classList.add('drag');ds.style.setProperty('--g',dx*.45+'px')}});
+    var end=function(ok){if(x0===null)return;x0=null;deck.classList.remove('drag');ds.style.setProperty('--g','0px');if(ok&&Math.abs(dx)>45)go(cur-(dx>0?1:-1)*dir())};
+    addEventListener('pointerup',function(){end(true)});addEventListener('pointercancel',function(){end(false)});
+    ds.addEventListener('click',function(e){
+      var t=e.target,c=t.closest('.card');e.stopPropagation();
+      if(swiped){swiped=false;return}
+      if(!c||t.closest('figcaption'))return;
+      if(!c.classList.contains('on'))return go(cs.indexOf(c));
+      if(t.closest('.stop'))stop();else if(t.closest('.fsb'))full();else if(t.closest('.hold'))hold();else if(live1)hold();else if(t.closest('.frame,.p'))start();
+    });
+    var wt=0;
+    ds.addEventListener('wheel',function(e){
+      if(Math.abs(e.deltaX)<Math.abs(e.deltaY)*1.500||Math.abs(e.deltaX)<4)return;
+      e.preventDefault();var t=performance.now();if(t-wt<550||Math.abs(e.deltaX)<14)return;wt=t;go(cur+(e.deltaX>0?1:-1)*dir());
+    },{passive:false});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){near=es[0].isIntersecting;if(!near)stop();play()},{rootMargin:'200px 0px'}).observe(ds);else{near=true;play()}
+  }
 })();
 </script>
 <script>
@@ -605,7 +773,7 @@ footer a.ig{display:inline-flex;align-items:center;gap:8px}
 </script>
 <script>
 (function(){
-  var D={"fr": ["Services", "Processus", "Réalisations", "Réserver un appel", "Persona est une agence de personal branding. Nous transformons fondateurs, experts et créateurs en la voix que leur secteur écoute.", "Voir nos réalisations", "Les personnes et les marques avec lesquelles nous travaillons.", "Fondateurs, experts, créateurs et marques dont le nom pèse désormais.", "Fondatrice", "Agence de réseaux sociaux", "Propriétaire de marque", "Orthodontiste", "Fabricant de vêtements", "École internationale de programmation", "Une personne au cœur de tout ce que nous créons.", "Stratégie de marque", "Nous trouvons ce que vous incarnez, ceux qui doivent l’entendre, et les mots qui en font votre signature.", "Positionnement", "Étude d’audience", "Messages clés", "Identité visuelle", "Contenu et vidéo", "Formats courts, longs et interviews, écrits, tournés et montés pour que vous soyez la meilleure version de vous-même.", "Écriture de scripts", "Tournage", "Montage", "Reels courts", "Présence", "Profils, presse, interventions et partenariats qui placent votre nom là où cela compte.", "Presse", "Interventions publiques", "Gestion de profils", "Partenariats", "Trois étapes, une seule voix.", "Chaque collaboration suit le même chemin, et chaque mois se termine par une publication.", "Écouter", "De longues conversations pour comprendre votre histoire, votre audience et votre ambition.", "Façonner", "Un positionnement clair, un langage visuel et un système de contenu construits autour de vous.", "Publier", "Nous produisons et publions chaque mois, puis nous affinons selon la réaction de votre audience.", "La preuve, en mouvement.", "Une sélection de reels des personnes et des marques avec lesquelles nous avons travaillé.", "Nom du client", "Reel court", "Film de marque", "Série d’interviews", "Campagne de lancement", "Dites-nous qui vous devenez.", "Réservez un appel, ou écrivez-nous quelques lignes et nous revenons vers vous.", "ou écrivez-nous", "Nom", "E-mail", "De quoi avez-vous besoin ? Parlez-nous de votre marque", "Envoyer le message", "Soyez le nom<br>dont on se souvient.", "© 2026 Persona", "Nous n’utilisons vos informations que pour vous répondre.", "Vos questions, nos réponses.", "Avec qui travaillez-vous ?", "Avec des fondateurs, des experts, des créateurs et des marques qui veulent que leur nom pèse dans leur secteur.", "Que faites-vous concrètement ?", "Trois choses : la stratégie de marque, le contenu et la vidéo, et la présence. Nous trouvons votre positionnement, produisons le contenu qui le porte et plaçons votre nom là où cela compte.", "Comment ça se passe ?", "Trois étapes : nous écoutons, nous façonnons, nous publions. Chaque accompagnement suit le même chemin, et chaque mois se termine par une publication.", "Combien ça coûte ?", "Cela dépend de vos besoins, nous le définissons donc avec vous. Réservez un appel et nous vous dirons à quoi cela ressemblerait.", "Comment démarrer ?", "Réservez un appel, ou envoyez-nous quelques lignes avec le formulaire ci-dessous, et nous reviendrons vers vous.", "Marque"], "ar": ["الخدمات", "المنهجية", "أعمالنا", "احجز الآن", "بيرسونا وكالة متخصصة في العلامة الشخصية. نحوّل المؤسسين والخبراء وصنّاع المحتوى إلى الصوت الذي يُصغي إليه مجالهم.", "شاهد أعمالنا", "أشخاص وعلامات تجارية نعمل معها.", "مؤسسون وخبراء وصنّاع محتوى وعلامات تجارية أصبح لأسمائهم وزن.", "مؤسِّسة", "وكالة تسويق عبر وسائل التواصل", "صاحب علامة تجارية", "طبيب تقويم أسنان", "مصنّع ملابس", "مدرسة دولية للبرمجة", "شخص واحد في قلب كل ما نصنعه.", "استراتيجية العلامة", "نكتشف ما تمثّله، ومن يجب أن يسمعه، والكلمات التي تجعله ملكك وحدك.", "التموضع", "دراسة الجمهور", "الرسائل", "الهوية البصرية", "المحتوى والفيديو", "محتوى قصير وطويل ومقابلات، نكتبها ونصوّرها ونمنتجها لتظهر بأفضل صورة.", "كتابة السيناريو", "التصوير", "المونتاج", "ريلز قصيرة", "الحضور", "حسابات وصحافة وظهور علني وشراكات تضع اسمك في الأماكن المهمة.", "الصحافة", "الظهور العلني", "إدارة الحسابات", "الشراكات", "ثلاث خطوات، صوت واحد.", "كل تعاون يسير على المسار نفسه، وينتهي كل شهر بمحتوى منشور.", "الإصغاء", "حوارات مطوّلة لنفهم قصتك وجمهورك وطموحك.", "التشكيل", "موقع واضح ولغة بصرية ونظام محتوى مبني حولك.", "النشر", "ننتج وننشر كل شهر، ثم نحسّن بناءً على تفاعل جمهورك.", "الدليل، بالحركة.", "مقاطع مختارة من الأشخاص والعلامات التجارية التي عملنا معها.", "اسم العميل", "ريل قصير", "فيلم العلامة", "سلسلة مقابلات", "حملة إطلاق", "أخبرنا من تصبح.", "احجز مكالمة، أو اكتب لنا بضعة أسطر وسنعود إليك.", "أو راسلنا", "الاسم", "البريد الإلكتروني", "ما الذي تحتاجه؟ أو حدّثنا عن علامتك", "إرسال الرسالة", "كن الاسم<br>الذي يتذكّرونه.", "© 2026 بيرسونا", "نستخدم بياناتك فقط للرد على رسالتك.", "أسئلتك، وأجوبتنا.", "مع من تعملون؟", "مع المؤسسين والخبراء وصنّاع المحتوى والعلامات التجارية الذين يريدون أن يكون لاسمهم وزن في مجالهم.", "ماذا تفعلون بالضبط؟", "ثلاثة أشياء: استراتيجية العلامة، والمحتوى والفيديو، والحضور. نحدد موقعك، وننتج المحتوى الذي يحمله، ونضع اسمك في الأماكن التي تهم.", "كيف تتم العملية؟", "ثلاث خطوات: نصغي، ونصيغ، وننشر. كل تعاون يتبع المسار نفسه، وينتهي كل شهر بمحتوى منشور.", "كم التكلفة؟", "تعتمد على احتياجك، لذلك نحددها معك. احجز مكالمة وسنخبرك كيف سيبدو ذلك.", "كيف أبدأ؟", "احجز مكالمة، أو أرسل لنا بضعة أسطر عبر النموذج أدناه، وسنعاود الاتصال بك.", "علامة تجارية"]}, PMS={"en": {"invalid": "Please fill in your name, a valid email and a few words.", "sending": "Sending…", "ok": "Thank you. We’ll be in touch very soon.", "err": "Something went wrong. Please try again or use Book now."}, "fr": {"invalid": "Merci d’indiquer votre nom, un e-mail valide et quelques mots.", "sending": "Envoi…", "ok": "Merci. Nous revenons vers vous très vite.", "err": "Une erreur est survenue. Réessayez ou utilisez « Réserver un appel »."}, "ar": {"invalid": "يرجى إدخال اسمك وبريد إلكتروني صحيح وبضع كلمات.", "sending": "جارٍ الإرسال…", "ok": "شكرًا لك. سنتواصل معك قريبًا جدًا.", "err": "حدث خطأ ما. حاول مجددًا أو استخدم زر «احجز الآن»."}}, TT={"en": "Persona – Personal branding agency", "fr": "Persona – Agence de personal branding", "ar": "بيرسونا – وكالة العلامة الشخصية"}, AL={"en": {"home": "Persona home", "prev": "Previous reels", "next": "Next reels", "clients": "Clients", "lang": "Language", "menu": "Menu", "close": "Close", "play": "Play with sound", "reels": "Reels", "pause": "Pause videos", "resume": "Play videos", "dialog": "Video player", "desc": "Persona is a personal branding agency. We turn founders, experts and creators into the voice their industry listens to."}, "fr": {"home": "Accueil Persona", "prev": "Reels précédents", "next": "Reels suivants", "clients": "Clients", "lang": "Langue", "menu": "Menu", "close": "Fermer", "play": "Lire avec le son", "reels": "Reels", "pause": "Mettre les vidéos en pause", "resume": "Lire les vidéos", "dialog": "Lecteur vidéo", "desc": "Persona est une agence de personal branding. Nous transformons fondateurs, experts et créateurs en la voix que leur secteur écoute."}, "ar": {"home": "بيرسونا – الصفحة الرئيسية", "prev": "المقاطع السابقة", "next": "المقاطع التالية", "clients": "العملاء", "lang": "اللغة", "menu": "القائمة", "close": "إغلاق", "play": "تشغيل مع الصوت", "reels": "المقاطع", "pause": "إيقاف الفيديوهات مؤقتًا", "resume": "تشغيل الفيديوهات", "dialog": "مشغّل الفيديو", "desc": "بيرسونا وكالة علامة شخصية. نحوّل المؤسسين والخبراء وصنّاع المحتوى إلى الصوت الذي ينصت إليه مجالهم."}}, cur='en';
+  var D={"fr": ["Services", "Processus", "Réalisations", "Réserver un appel", "Persona est une agence de personal branding. Nous transformons fondateurs, experts et créateurs en la voix que leur secteur écoute.", "Voir nos réalisations", "Les personnes et les marques avec lesquelles nous travaillons.", "Fondateurs, experts, créateurs et marques dont le nom pèse désormais.", "Fondatrice", "Agence de réseaux sociaux", "Propriétaire de marque", "Orthodontiste", "Fabricant de vêtements", "École internationale de programmation", "Une personne au cœur de tout ce que nous créons.", "Stratégie de marque", "Nous trouvons ce que vous incarnez, ceux qui doivent l’entendre, et les mots qui en font votre signature.", "Positionnement", "Étude d’audience", "Messages clés", "Identité visuelle", "Contenu et vidéo", "Formats courts, longs et interviews, écrits, tournés et montés pour que vous soyez la meilleure version de vous-même.", "Écriture de scripts", "Tournage", "Montage", "Reels courts", "Présence", "Profils, presse, interventions et partenariats qui placent votre nom là où cela compte.", "Presse", "Interventions publiques", "Gestion de profils", "Partenariats", "Trois étapes, une seule voix.", "Chaque collaboration suit le même chemin, et chaque mois se termine par une publication.", "Écouter", "De longues conversations pour comprendre votre histoire, votre audience et votre ambition.", "Façonner", "Un positionnement clair, un langage visuel et un système de contenu construits autour de vous.", "Publier", "Nous produisons et publions chaque mois, puis nous affinons selon la réaction de votre audience.", "La preuve, en mouvement.", "Des reels réalisés pour des fondateurs, des experts et des marques. Touchez-en un pour l’écouter.", "Nom du client", "Reel court", "Film de marque", "Série d’interviews", "Campagne de lancement", "Dites-nous qui vous devenez.", "Réservez un appel, ou écrivez-nous quelques lignes et nous revenons vers vous.", "ou écrivez-nous", "Nom", "E-mail", "De quoi avez-vous besoin ? Parlez-nous de votre marque", "Envoyer le message", "Soyez le nom<br>dont on se souvient.", "© 2026 Persona", "Nous n’utilisons vos informations que pour vous répondre.", "Vos questions, nos réponses.", "Avec qui travaillez-vous ?", "Avec des fondateurs, des experts, des créateurs et des marques qui veulent que leur nom pèse dans leur secteur.", "Que faites-vous concrètement ?", "Trois choses : la stratégie de marque, le contenu et la vidéo, et la présence. Nous trouvons votre positionnement, produisons le contenu qui le porte et plaçons votre nom là où cela compte.", "Comment ça se passe ?", "Trois étapes : nous écoutons, nous façonnons, nous publions. Chaque accompagnement suit le même chemin, et chaque mois se termine par une publication.", "Combien ça coûte ?", "Cela dépend de vos besoins, nous le définissons donc avec vous. Réservez un appel et nous vous dirons à quoi cela ressemblerait.", "Comment démarrer ?", "Réservez un appel, ou envoyez-nous quelques lignes avec le formulaire ci-dessous, et nous reviendrons vers vous.", "Marque", "Agence", "Fondateur", "Lire avec le son", "Pause", "Lire", "Projets sélectionnés"], "ar": ["الخدمات", "المنهجية", "أعمالنا", "احجز الآن", "بيرسونا وكالة متخصصة في العلامة الشخصية. نحوّل المؤسسين والخبراء وصنّاع المحتوى إلى الصوت الذي يُصغي إليه مجالهم.", "شاهد أعمالنا", "أشخاص وعلامات تجارية نعمل معها.", "مؤسسون وخبراء وصنّاع محتوى وعلامات تجارية أصبح لأسمائهم وزن.", "مؤسِّسة", "وكالة تسويق عبر وسائل التواصل", "صاحب علامة تجارية", "طبيب تقويم أسنان", "مصنّع ملابس", "مدرسة دولية للبرمجة", "شخص واحد في قلب كل ما نصنعه.", "استراتيجية العلامة", "نكتشف ما تمثّله، ومن يجب أن يسمعه، والكلمات التي تجعله ملكك وحدك.", "التموضع", "دراسة الجمهور", "الرسائل", "الهوية البصرية", "المحتوى والفيديو", "محتوى قصير وطويل ومقابلات، نكتبها ونصوّرها ونمنتجها لتظهر بأفضل صورة.", "كتابة السيناريو", "التصوير", "المونتاج", "ريلز قصيرة", "الحضور", "حسابات وصحافة وظهور علني وشراكات تضع اسمك في الأماكن المهمة.", "الصحافة", "الظهور العلني", "إدارة الحسابات", "الشراكات", "ثلاث خطوات، صوت واحد.", "كل تعاون يسير على المسار نفسه، وينتهي كل شهر بمحتوى منشور.", "الإصغاء", "حوارات مطوّلة لنفهم قصتك وجمهورك وطموحك.", "التشكيل", "موقع واضح ولغة بصرية ونظام محتوى مبني حولك.", "النشر", "ننتج وننشر كل شهر، ثم نحسّن بناءً على تفاعل جمهورك.", "الدليل، بالحركة.", "مقاطع أنجزناها لمؤسسين وخبراء وعلامات تجارية. اضغط على أحدها لتسمعه.", "اسم العميل", "ريل قصير", "فيلم العلامة", "سلسلة مقابلات", "حملة إطلاق", "أخبرنا من تصبح.", "احجز مكالمة، أو اكتب لنا بضعة أسطر وسنعود إليك.", "أو راسلنا", "الاسم", "البريد الإلكتروني", "ما الذي تحتاجه؟ أو حدّثنا عن علامتك", "إرسال الرسالة", "كن الاسم<br>الذي يتذكّرونه.", "© 2026 بيرسونا", "نستخدم بياناتك فقط للرد على رسالتك.", "أسئلتك، وأجوبتنا.", "مع من تعملون؟", "مع المؤسسين والخبراء وصنّاع المحتوى والعلامات التجارية الذين يريدون أن يكون لاسمهم وزن في مجالهم.", "ماذا تفعلون بالضبط؟", "ثلاثة أشياء: استراتيجية العلامة، والمحتوى والفيديو، والحضور. نحدد موقعك، وننتج المحتوى الذي يحمله، ونضع اسمك في الأماكن التي تهم.", "كيف تتم العملية؟", "ثلاث خطوات: نصغي، ونصيغ، وننشر. كل تعاون يتبع المسار نفسه، وينتهي كل شهر بمحتوى منشور.", "كم التكلفة؟", "تعتمد على احتياجك، لذلك نحددها معك. احجز مكالمة وسنخبرك كيف سيبدو ذلك.", "كيف أبدأ؟", "احجز مكالمة، أو أرسل لنا بضعة أسطر عبر النموذج أدناه، وسنعاود الاتصال بك.", "علامة تجارية", "وكالة", "مؤسِّس", "تشغيل مع الصوت", "إيقاف", "تشغيل", "أعمال مختارة"]}, PMS={"en": {"invalid": "Please fill in your name, a valid email and a few words.", "sending": "Sending…", "ok": "Thank you. We’ll be in touch very soon.", "err": "Something went wrong. Please try again or use Book now."}, "fr": {"invalid": "Merci d’indiquer votre nom, un e-mail valide et quelques mots.", "sending": "Envoi…", "ok": "Merci. Nous revenons vers vous très vite.", "err": "Une erreur est survenue. Réessayez ou utilisez « Réserver un appel »."}, "ar": {"invalid": "يرجى إدخال اسمك وبريد إلكتروني صحيح وبضع كلمات.", "sending": "جارٍ الإرسال…", "ok": "شكرًا لك. سنتواصل معك قريبًا جدًا.", "err": "حدث خطأ ما. حاول مجددًا أو استخدم زر «احجز الآن»."}}, TT={"en": "Persona – Personal branding agency", "fr": "Persona – Agence de personal branding", "ar": "بيرسونا – وكالة العلامة الشخصية"}, AL={"en": {"home": "Persona home", "prev": "Previous reels", "next": "Next reels", "clients": "Clients", "lang": "Language", "menu": "Menu", "close": "Close", "play": "Play with sound", "full": "Full screen", "reels": "Reels", "pause": "Pause videos", "resume": "Play videos", "dialog": "Video player", "desc": "Persona is a personal branding agency. We turn founders, experts and creators into the voice their industry listens to."}, "fr": {"home": "Accueil Persona", "prev": "Reels précédents", "next": "Reels suivants", "clients": "Clients", "lang": "Langue", "menu": "Menu", "close": "Fermer", "play": "Lire avec le son", "full": "Plein écran", "reels": "Reels", "pause": "Mettre les vidéos en pause", "resume": "Lire les vidéos", "dialog": "Lecteur vidéo", "desc": "Persona est une agence de personal branding. Nous transformons fondateurs, experts et créateurs en la voix que leur secteur écoute."}, "ar": {"home": "بيرسونا – الصفحة الرئيسية", "prev": "المقاطع السابقة", "next": "المقاطع التالية", "clients": "العملاء", "lang": "اللغة", "menu": "القائمة", "close": "إغلاق", "play": "تشغيل مع الصوت", "full": "ملء الشاشة", "reels": "المقاطع", "pause": "إيقاف الفيديوهات مؤقتًا", "resume": "تشغيل الفيديوهات", "dialog": "مشغّل الفيديو", "desc": "بيرسونا وكالة علامة شخصية. نحوّل المؤسسين والخبراء وصنّاع المحتوى إلى الصوت الذي ينصت إليه مجالهم."}}, cur='en';
   var els=[].slice.call(document.querySelectorAll('[data-t]'));
   els.forEach(function(el){el._en=el.innerHTML});
   var h1=document.querySelector('h1'),msg=document.getElementById('cfmsg'),lf=document.querySelector('input[name=language]');
@@ -653,11 +821,12 @@ footer a.ig{display:inline-flex;align-items:center;gap:8px}
     addEventListener('keydown',function(e){if(e.key==='Escape'&&!mn.hidden){setMenu(false);mb.focus()}});
     addEventListener('resize',function(){if(innerWidth>820)setMenu(false)});
   }
-  var fab=document.getElementById('fab'),hv=true,cv=false;
-  function fabUpd(){fab.classList.toggle('show',!hv&&!cv)}
+  var fab=document.getElementById('fab'),hv=true,cv=false,dv=false;
+  function fabUpd(){fab.classList.toggle('show',!hv&&!cv&&!dv)}
   if(fab&&'IntersectionObserver' in window){
     new IntersectionObserver(function(es){hv=es[0].isIntersecting;fabUpd()}).observe(document.getElementById('hero'));
     new IntersectionObserver(function(es){cv=es[0].isIntersecting;fabUpd()}).observe(document.getElementById('contact'));
+    new IntersectionObserver(function(es){dv=es[0].isIntersecting&&innerWidth<1000;fabUpd()},{rootMargin:'-82% 0px 0px 0px'}).observe(document.querySelector('.db'));
   }
   var box=document.getElementById('vbox'),slot=document.getElementById('vslot'),last=null;
   function openV(card){
